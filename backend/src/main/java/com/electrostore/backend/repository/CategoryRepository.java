@@ -1,4 +1,4 @@
-﻿package com.electrostore.backend.repository;
+package com.electrostore.backend.repository;
 
 import com.electrostore.backend.entity.Category;
 import org.springframework.data.jpa.repository.JpaRepository;

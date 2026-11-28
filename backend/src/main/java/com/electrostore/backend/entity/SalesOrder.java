@@ -1,4 +1,4 @@
-﻿package com.electrostore.backend.entity;
+package com.electrostore.backend.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

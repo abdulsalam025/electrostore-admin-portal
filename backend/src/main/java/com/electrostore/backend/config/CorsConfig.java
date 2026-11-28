@@ -1,4 +1,4 @@
-﻿package com.electrostore.backend.config;
+package com.electrostore.backend.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;

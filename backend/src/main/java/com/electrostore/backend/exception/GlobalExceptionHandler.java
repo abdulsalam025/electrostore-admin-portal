@@ -1,4 +1,4 @@
-﻿package com.electrostore.backend.exception;
+package com.electrostore.backend.exception;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;

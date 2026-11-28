@@ -1,4 +1,4 @@
-﻿package com.electrostore.backend.exception;
+package com.electrostore.backend.exception;
 
 public class BusinessConflictException extends RuntimeException {
     public BusinessConflictException(String message) {

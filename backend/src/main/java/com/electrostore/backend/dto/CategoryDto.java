@@ -1,4 +1,4 @@
-﻿package com.electrostore.backend.dto;
+package com.electrostore.backend.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
