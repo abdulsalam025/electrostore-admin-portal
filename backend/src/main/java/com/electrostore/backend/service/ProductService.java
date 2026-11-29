@@ -76,9 +76,11 @@ public class ProductService {
     private void mapFields(ProductDto dto, Product p, Category category) {
         p.setSku(dto.getSku().trim().toUpperCase());
         p.setProductName(dto.getProductName().trim());
+        p.setBrand(dto.getBrand());
         p.setCategory(category);
         p.setUnitPrice(dto.getUnitPrice());
         p.setStockQuantity(dto.getStockQuantity());
+        p.setReorderLevel(dto.getReorderLevel() != null ? dto.getReorderLevel() : 10);
         p.setDescription(dto.getDescription());
         p.setImageUrl(dto.getImageUrl());
         p.setActive(dto.getActive() != null ? dto.getActive() : true);
@@ -89,10 +91,12 @@ public class ProductService {
         dto.setProductId(p.getProductId());
         dto.setSku(p.getSku());
         dto.setProductName(p.getProductName());
+        dto.setBrand(p.getBrand());
         dto.setCategoryId(p.getCategory().getCategoryId());
         dto.setCategoryName(p.getCategory().getCategoryName());
         dto.setUnitPrice(p.getUnitPrice());
         dto.setStockQuantity(p.getStockQuantity());
+        dto.setReorderLevel(p.getReorderLevel());
         dto.setDescription(p.getDescription());
         dto.setImageUrl(p.getImageUrl());
         dto.setActive(p.getActive());

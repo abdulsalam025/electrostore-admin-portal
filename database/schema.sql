@@ -1,4 +1,4 @@
-﻿CREATE DATABASE IF NOT EXISTS electrostore_db
+CREATE DATABASE IF NOT EXISTS electrostore_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
@@ -24,9 +24,11 @@ CREATE TABLE products (
     product_id BIGINT AUTO_INCREMENT PRIMARY KEY,
     sku VARCHAR(30) NOT NULL,
     product_name VARCHAR(150) NOT NULL,
+    brand VARCHAR(100),
     category_id BIGINT NOT NULL,
     unit_price DECIMAL(12, 2) NOT NULL,
     stock_quantity INT NOT NULL DEFAULT 0,
+    reorder_level INT NOT NULL DEFAULT 10,
     description VARCHAR(1000),
     image_url VARCHAR(255),
     active BOOLEAN NOT NULL DEFAULT TRUE,

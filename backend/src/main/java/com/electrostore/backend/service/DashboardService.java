@@ -1,6 +1,9 @@
 package com.electrostore.backend.service;
 
+import com.electrostore.backend.entity.Category;
+import com.electrostore.backend.entity.OrderItem;
 import com.electrostore.backend.entity.OrderStatus;
+import com.electrostore.backend.entity.Product;
 import com.electrostore.backend.entity.SalesOrder;
 import com.electrostore.backend.repository.CustomerRepository;
 import com.electrostore.backend.repository.OrderItemRepository;
@@ -23,6 +26,9 @@ public class DashboardService {
     private final SalesOrderRepository salesOrderRepository;
     private final OrderItemRepository orderItemRepository;
 
+    private static final Set<OrderStatus> COUNTED_STATUSES =
+            Set.of(OrderStatus.CONFIRMED, OrderStatus.SHIPPED, OrderStatus.DELIVERED);
+
     public Map<String, Object> getSummary() {
         long totalProducts = productRepository.count();
         long totalCustomers = customerRepository.count();
@@ -30,13 +36,8 @@ public class DashboardService {
 
         List<SalesOrder> allOrders = salesOrderRepository.findAll();
 
-        // Total Sales = sum of grand_total for CONFIRMED, SHIPPED, DELIVERED
-        Set<OrderStatus> countedStatuses = Set.of(
-                OrderStatus.CONFIRMED, OrderStatus.SHIPPED, OrderStatus.DELIVERED
-        );
-
         BigDecimal totalSales = allOrders.stream()
-                .filter(o -> countedStatuses.contains(o.getOrderStatus()))
+                .filter(o -> COUNTED_STATUSES.contains(o.getOrderStatus()))
                 .map(SalesOrder::getGrandTotal)
                 .filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -50,7 +51,7 @@ public class DashboardService {
         DateTimeFormatter monthFmt = DateTimeFormatter.ofPattern("yyyy-MM");
         Map<String, BigDecimal> monthlySales = new TreeMap<>();
         for (SalesOrder o : allOrders) {
-            if (o.getOrderDate() != null && countedStatuses.contains(o.getOrderStatus())) {
+            if (o.getOrderDate() != null && COUNTED_STATUSES.contains(o.getOrderStatus())) {
                 String key = o.getOrderDate().format(monthFmt);
                 BigDecimal amt = o.getGrandTotal() != null ? o.getGrandTotal() : BigDecimal.ZERO;
                 monthlySales.merge(key, amt, BigDecimal::add);
@@ -61,10 +62,9 @@ public class DashboardService {
                 .filter(p -> p.getStockQuantity() <= p.getReorderLevel())
                 .count();
 
-        // Top selling products from order_items for counted orders
         Map<Long, Map<String, Object>> productAgg = new HashMap<>();
         for (SalesOrder o : allOrders) {
-            if (!countedStatuses.contains(o.getOrderStatus()) || o.getItems() == null) continue;
+            if (!COUNTED_STATUSES.contains(o.getOrderStatus()) || o.getItems() == null) continue;
             o.getItems().forEach(item -> {
                 Long pid = item.getProduct().getProductId();
                 Map<String, Object> entry = productAgg.computeIfAbsent(pid, k -> {
@@ -98,5 +98,64 @@ public class DashboardService {
         summary.put("monthlySales", monthlySales);
         summary.put("topProducts", topProducts);
         return summary;
+    }
+
+    // -----------------------------------------------------------------
+    // Report endpoints (implemented to match frontend ApiService calls)
+    // -----------------------------------------------------------------
+
+    public List<Map<String, Object>> getSalesByCategory() {
+        Map<String, BigDecimal> byCategory = new LinkedHashMap<>();
+        for (SalesOrder o : salesOrderRepository.findAll()) {
+            if (!COUNTED_STATUSES.contains(o.getOrderStatus()) || o.getItems() == null) continue;
+            for (OrderItem item : o.getItems()) {
+                Category cat = item.getProduct().getCategory();
+                String name = cat != null ? cat.getCategoryName() : "Uncategorized";
+                BigDecimal rev = item.getLineTotal() != null ? item.getLineTotal() : BigDecimal.ZERO;
+                byCategory.merge(name, rev, BigDecimal::add);
+            }
+        }
+        return byCategory.entrySet().stream()
+                .sorted(Map.Entry.<String, BigDecimal>comparingByValue().reversed())
+                .map(e -> Map.<String, Object>of("category", e.getKey(), "revenue", e.getValue()))
+                .collect(Collectors.toList());
+    }
+
+    public List<Map<String, Object>> getLowStockProducts() {
+        return productRepository.findAll().stream()
+                .filter(p -> p.getStockQuantity() <= p.getReorderLevel())
+                .map(p -> Map.<String, Object>of(
+                        "productId", p.getProductId(),
+                        "sku", p.getSku(),
+                        "productName", p.getProductName(),
+                        "stockQuantity", p.getStockQuantity(),
+                        "reorderLevel", p.getReorderLevel()))
+                .collect(Collectors.toList());
+    }
+
+    public List<Map<String, Object>> getTopProducts() {
+        Map<Long, Map<String, Object>> productAgg = new HashMap<>();
+        for (SalesOrder o : salesOrderRepository.findAll()) {
+            if (!COUNTED_STATUSES.contains(o.getOrderStatus()) || o.getItems() == null) continue;
+            for (OrderItem item : o.getItems()) {
+                Long pid = item.getProduct().getProductId();
+                Map<String, Object> entry = productAgg.computeIfAbsent(pid, k -> {
+                    Map<String, Object> m = new HashMap<>();
+                    m.put("productId", pid);
+                    m.put("productName", item.getProduct().getProductName());
+                    m.put("sku", item.getProduct().getSku());
+                    m.put("unitsSold", 0);
+                    m.put("revenue", BigDecimal.ZERO);
+                    return m;
+                });
+                entry.put("unitsSold", (Integer) entry.get("unitsSold") + item.getQuantity());
+                BigDecimal line = item.getLineTotal() != null ? item.getLineTotal() : BigDecimal.ZERO;
+                entry.put("revenue", ((BigDecimal) entry.get("revenue")).add(line));
+            }
+        }
+        return productAgg.values().stream()
+                .sorted((a, b) -> ((BigDecimal) b.get("revenue")).compareTo((BigDecimal) a.get("revenue")))
+                .limit(10)
+                .collect(Collectors.toList());
     }
 }

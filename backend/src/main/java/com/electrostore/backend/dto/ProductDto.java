@@ -16,6 +16,9 @@ public class ProductDto {
     @Size(min = 2, max = 150, message = "Product name must be 2-150 characters")
     private String productName;
 
+    @Size(max = 100, message = "Brand cannot exceed 100 characters")
+    private String brand;
+
     @NotNull(message = "Category is required")
     private Long categoryId;
 
@@ -29,6 +32,9 @@ public class ProductDto {
     @NotNull(message = "Stock quantity is required")
     @Min(value = 0, message = "Stock quantity cannot be negative")
     private Integer stockQuantity;
+
+    @Min(value = 0, message = "Reorder level cannot be negative")
+    private Integer reorderLevel;
 
     @Size(max = 1000, message = "Description cannot exceed 1000 characters")
     private String description;

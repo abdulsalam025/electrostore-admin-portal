@@ -20,6 +20,9 @@ public class Product {
     @Column(name = "product_name", nullable = false, length = 150)
     private String productName;
 
+    @Column(length = 100)
+    private String brand;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
@@ -29,6 +32,9 @@ public class Product {
 
     @Column(name = "stock_quantity", nullable = false)
     private Integer stockQuantity = 0;
+
+    @Column(name = "reorder_level", nullable = false)
+    private Integer reorderLevel = 10;
 
     @Column(length = 1000)
     private String description;

@@ -3,6 +3,7 @@ export interface Category {
   categoryName: string;
   description?: string;
   active: boolean;
+  productCount?: number;
   createdAt?: string;
 }
 
@@ -18,19 +19,24 @@ export interface Product {
   reorderLevel: number;
   active: boolean;
   description?: string;
+  imageUrl?: string;
   createdAt?: string;
 }
 
 export interface Customer {
   totalOrders?: number;
   totalSpent?: number;
+  totalSpending?: number;
   status?: string;
   customerId?: number;
   customerCode?: string;
   fullName: string;
   email: string;
   phone: string;
-  city: string;
+  city?: string;
+  active?: boolean;
+  billingAddress?: string;
+  shippingAddress?: string;
   address?: string;
   createdAt?: string;
 }

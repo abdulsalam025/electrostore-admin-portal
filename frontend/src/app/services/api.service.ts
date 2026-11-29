@@ -106,8 +106,9 @@ export class ApiService {
     return this.http.post<SalesOrder>(`${this.base}/orders`, order);
   }
 
+  // FIX: backend exposes PUT /api/orders/{id}/status (was PATCH)
   updateOrderStatus(id: number, status: OrderStatus): Observable<SalesOrder> {
-    return this.http.patch<SalesOrder>(`${this.base}/orders/${id}/status`, { status });
+    return this.http.put<SalesOrder>(`${this.base}/orders/${id}/status`, { status });
   }
 
   deleteOrder(id: number): Observable<void> {
@@ -115,12 +116,14 @@ export class ApiService {
   }
 
   // Order Items
+  // FIX: backend is POST /api/order-items (body needs orderId + productId + quantity)
   addOrderItem(orderId: number, item: { productId: number; quantity: number }): Observable<OrderItem> {
-    return this.http.post<OrderItem>(`${this.base}/order-items/order/${orderId}`, item);
+    return this.http.post<OrderItem>(`${this.base}/order-items`, { orderId, productId: item.productId, quantity: item.quantity });
   }
 
-  updateOrderItem(itemId: number, quantity: number): Observable<OrderItem> {
-    return this.http.put<OrderItem>(`${this.base}/order-items/${itemId}`, { quantity });
+  // FIX: backend OrderItemDto requires productId + quantity (was quantity only)
+  updateOrderItem(itemId: number, item: { productId: number; quantity: number }): Observable<OrderItem> {
+    return this.http.put<OrderItem>(`${this.base}/order-items/${itemId}`, item);
   }
 
   deleteOrderItem(itemId: number): Observable<void> {
