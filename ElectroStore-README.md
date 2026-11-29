@@ -1,7 +1,7 @@
 # ElectroStore — E-Commerce Product Catalogue and Order Administration System
 
 <p align="center">
-  <img src="https://readme-typing-svg.pages.dev/?lines=ElectroStore%20%E2%80%94%20E-Commerce%20Admin%20Portal&center=true&vCenter=true&size=42&width=940&height=110&color=7c3aed&font=mono&multiline=true&loop=true&typerSpeed=100" alt="ElectroStore typing animation" />
+  <img src="docs/assets/typing-header.svg" alt="ElectroStore typing animation" width="100%" />
 </p>
 
 <p align="center">

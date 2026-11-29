@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="120" viewBox="0 0 1440 120">
+  <defs>
+    <linearGradient id="tg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5145CD"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <clipPath id="reveal">
+      <rect x="0" y="0" width="0" height="120">
+        <animate attributeName="width" values="0;1190;1190" dur="3s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <text x="90" y="76" font-family="'Courier New',monospace" font-size="54" font-weight="bold" fill="url(#tg)" textLength="1100" lengthAdjust="spacingAndGlyphs" clip-path="url(#reveal)">ElectroStore - E-Commerce Admin Portal</text>
+  <rect x="90" y="40" width="7" height="48" fill="#7C3AED">
+    <animate attributeName="x" values="90;1190;1190" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+  </rect>
+</svg>
