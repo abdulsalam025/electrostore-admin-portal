@@ -22,6 +22,9 @@ export interface Product {
 }
 
 export interface Customer {
+  totalOrders?: number;
+  totalSpent?: number;
+  status?: string;
   customerId?: number;
   customerCode?: string;
   fullName: string;

@@ -1,7 +1,59 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
-body {
-  background-color: #f8f9fa;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+:root {
+  --es-navy: #11152F;
+  --es-indigo: #5145CD;
+  --es-violet: #7C3AED;
+  --es-bg: #F6F7FB;
+  --es-surface: #FFFFFF;
+  --es-text: #0F172A;
+  --es-muted: #475569;
+  --es-border: #E2E8F0;
+
+  --es-radius-sm: 8px;
+  --es-radius-md: 12px;
+  --es-radius-lg: 16px;
+  --es-radius-xl: 20px;
+
+  --es-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --es-shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
 }
+
+body {
+  background-color: var(--es-bg);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--es-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background-color: var(--es-surface);
+  border: 1px solid var(--es-border);
+  border-radius: var(--es-radius-lg);
+  box-shadow: var(--es-shadow-sm);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eef0f6 25%, #f8f9fc 50%, #eef0f6 75%);
+  background-size: 200% 100%;
+  animation: es-shimmer 1.4s infinite;
+  border-radius: var(--es-radius-sm);
+}
+
+@keyframes es-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.product-card { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important; } .product-card:hover { transform: translateY(-10px) scale(1.04) !important; box-shadow: 0 20px 40px rgba(109, 40, 217, 0.22), 0 8px 16px rgba(0,0,0,0.1) !important; border-color: #7c3aed !important; z-index: 10; position: relative; } .product-card img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important; } .product-card:hover img { transform: scale(1.12) !important; }
+
+.product-card { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important; } .product-card:hover { transform: translateY(-12px) scale(1.06) !important; box-shadow: 0 24px 48px rgba(109, 40, 217, 0.25) !important; z-index: 20 !important; position: relative !important; }
+
+app-products .card { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important; } app-products .card:hover { transform: translateY(-12px) scale(1.06) !important; box-shadow: 0 24px 48px rgba(109, 40, 217, 0.28) !important; z-index: 25 !important; position: relative !important; } app-products .card img { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important; } app-products .card:hover img { transform: scale(1.12) !important; }
+
+app-products .row:has(.card:hover) .card:not(:hover) { opacity: 0.85; } app-products .card:hover { transform: translateY(-14px) scale(1.09) !important; box-shadow: 0 28px 56px rgba(109, 40, 217, 0.32) !important; z-index: 30 !important; position: relative !important; }

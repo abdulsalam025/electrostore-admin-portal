@@ -1,63 +1,152 @@
-<div class="d-flex min-vh-100 bg-light">
-  <!-- Sidebar -->
-  <aside class="sidebar bg-dark text-white d-flex flex-column p-3">
-    <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom border-secondary">
-      <i class="bi bi-cpu-fill fs-4 text-primary"></i>
-      <div>
-        <div class="fw-bold fs-5 lh-1">ElectroStore</div>
-        <small class="text-secondary">Admin Portal</small>
+<div class="d-flex min-vh-100 app-shell">
+  @if (mobileMenuOpen()) {
+    <div class="mobile-backdrop d-lg-none" (click)="mobileMenuOpen.set(false)"></div>
+  }
+
+  <aside class="sidebar text-white px-3 py-3"
+         [class.collapsed]="sidebarCollapsed()"
+         [class.mobile-open]="mobileMenuOpen()">
+    <!-- Brand -->
+    <div class="d-flex align-items-center gap-2 pb-2 mb-2 border-bottom border-white border-opacity-10">
+      <div class="brand-badge d-flex align-items-center justify-content-center rounded-3 flex-shrink-0">
+        <i class="bi bi-cart3 fs-5 text-white"></i>
       </div>
+      @if (!sidebarCollapsed()) {
+        <div class="overflow-hidden">
+          <div class="fw-bold fs-5 lh-1 text-white">Electro<span style="color:#B56CFF;">Store</span></div>
+          <small style="color:#A5AEC8; font-size: 0.7rem;">E-Commerce Admin Portal</small>
+        </div>
+      }
     </div>
 
-    <ul class="nav nav-pills flex-column gap-1 mb-auto">
+    @if (!sidebarCollapsed()) {
+      <div class="text-uppercase fw-semibold mb-1 px-1" style="color:#A5AEC8; font-size: 0.65rem; letter-spacing: 0.08em;">Main Menu</div>
+    }
+
+    <ul class="nav nav-pills flex-column gap-1 mb-2">
       <li class="nav-item">
-        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link text-white d-flex align-items-center gap-2">
-          <i class="bi bi-speedometer2"></i> Dashboard
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2" title="Dashboard">
+          <i class="bi bi-house-door"></i>
+          @if (!sidebarCollapsed()) { <span class="flex-grow-1">Dashboard</span><i class="bi bi-chevron-right small opacity-75"></i> }
         </a>
       </li>
       <li class="nav-item">
-        <a routerLink="/categories" routerLinkActive="active" class="nav-link text-white d-flex align-items-center gap-2">
-          <i class="bi bi-tags"></i> Categories
+        <a routerLink="/categories" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2" title="Categories">
+          <i class="bi bi-layers"></i>
+          @if (!sidebarCollapsed()) { <span class="flex-grow-1">Categories</span><i class="bi bi-chevron-right small opacity-50"></i> }
         </a>
       </li>
       <li class="nav-item">
-        <a routerLink="/products" routerLinkActive="active" class="nav-link text-white d-flex align-items-center gap-2">
-          <i class="bi bi-box-seam"></i> Products
+        <a routerLink="/products" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2" title="Products">
+          <i class="bi bi-box-seam"></i>
+          @if (!sidebarCollapsed()) { <span class="flex-grow-1">Products</span><i class="bi bi-chevron-right small opacity-50"></i> }
         </a>
       </li>
       <li class="nav-item">
-        <a routerLink="/customers" routerLinkActive="active" class="nav-link text-white d-flex align-items-center gap-2">
-          <i class="bi bi-people"></i> Customers
+        <a routerLink="/customers" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2" title="Customers">
+          <i class="bi bi-people"></i>
+          @if (!sidebarCollapsed()) { <span class="flex-grow-1">Customers</span><i class="bi bi-chevron-right small opacity-50"></i> }
         </a>
       </li>
       <li class="nav-item">
-        <a routerLink="/orders" routerLinkActive="active" class="nav-link text-white d-flex align-items-center gap-2">
-          <i class="bi bi-receipt"></i> Orders
+        <a routerLink="/orders" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2" title="Orders">
+          <i class="bi bi-cart2"></i>
+          @if (!sidebarCollapsed()) {
+            <span class="flex-grow-1">Orders</span>
+            <span class="badge rounded-pill" style="background:#7138F2;">3</span>
+            <i class="bi bi-chevron-right small opacity-50"></i>
+          }
         </a>
       </li>
       <li class="nav-item">
-        <a routerLink="/reports" routerLinkActive="active" class="nav-link text-white d-flex align-items-center gap-2">
-          <i class="bi bi-bar-chart-line"></i> Reports & Analytics
+        <a routerLink="/reports" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2" title="Reports & Analytics">
+          <i class="bi bi-bar-chart"></i>
+          @if (!sidebarCollapsed()) { <span class="flex-grow-1">Reports &amp; Analytics</span><i class="bi bi-chevron-right small opacity-50"></i> }
         </a>
       </li>
     </ul>
 
-    <div class="pt-3 border-top border-secondary small text-secondary">
-      <div>Spring Boot + MySQL 8</div>
-      <div>GST Demo Rate: 18%</div>
-    </div>
+    @if (!sidebarCollapsed()) {
+      <div class="pt-2 border-top border-white border-opacity-10">
+        <div class="text-uppercase fw-semibold mb-1 px-1" style="color:#A5AEC8; font-size: 0.65rem; letter-spacing: 0.08em;">Quick Stats</div>
+        <a routerLink="/reports" class="text-decoration-none text-white d-flex justify-content-between align-items-center rounded-3 px-2 py-1 mb-1 small" style="background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.22);">
+          <span><i class="bi bi-exclamation-square text-danger me-2"></i>Low Stock</span>
+          <span class="fw-bold tabular-nums">{{ lowStockAlerts().length }}</span>
+        </a>
+        <a routerLink="/orders" class="text-decoration-none text-white d-flex justify-content-between align-items-center rounded-3 px-2 py-1 mb-1 small" style="background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.22);">
+          <span><i class="bi bi-bell text-warning me-2"></i>Pending Orders</span>
+          <span class="fw-bold tabular-nums">3</span>
+        </a>
+        <a routerLink="/orders" class="text-decoration-none text-white d-flex justify-content-between align-items-center rounded-3 px-2 py-1 small" style="background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.22);">
+          <span><i class="bi bi-arrow-repeat text-info me-2"></i>Returns</span>
+          <span class="fw-bold tabular-nums">1</span>
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-center flex-grow-1" style="min-height:0;overflow:hidden;"><img src="images/electrostore-3d-products.png" style="max-width:100%;max-height:260px;object-fit:contain;transform:scale(1.18);"></div><a routerLink="/reports" class="floating-promo text-decoration-none text-white">
+        <div>
+          <div class="fw-bold small lh-sm">Manage your<br>store smarter</div>
+          <span class="small" style="color:#B56CFF;">View insights &rarr;</span>
+        </div>
+      <img src="images/banner-headphones.png" style="width:112px;height:112px;object-fit:contain;"></a>
+
+      <div class="d-flex align-items-center justify-content-between pt-2 border-top border-white border-opacity-10">
+        <div class="d-flex align-items-center gap-2">
+          <div class="position-relative">
+            <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold"
+                 style="width: 34px; height: 34px; background: linear-gradient(135deg,#7138F2,#9333EA);">A</div>
+            <span class="position-absolute bottom-0 end-0 bg-success border border-dark rounded-circle" style="width:9px;height:9px;"></span>
+          </div>
+          <div class="small lh-sm">
+            <div class="fw-semibold text-white">Admin</div>
+            <div style="color:#A5AEC8; font-size: 0.68rem;">System Administrator</div>
+          </div>
+        </div>
+        <i class="bi bi-chevron-down small" style="color:#A5AEC8;"></i>
+      </div>
+    }
   </aside>
 
-  <!-- Main Content -->
-  <div class="flex-grow-1 d-flex flex-column">
-    <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
-      <h5 class="mb-0 fw-semibold text-dark">E-Commerce Catalogue & Order Administration</h5>
-      <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2">
-        <i class="bi bi-currency-rupee"></i> INR (₹)
-      </span>
+  <div class="main-area d-flex flex-column min-vh-100">
+    <header class="bg-white border-bottom px-3 px-md-4 py-2 d-flex justify-content-between align-items-center sticky-top">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light btn-sm rounded-3 border" (click)="toggleSidebar()" aria-label="Toggle sidebar">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <h5 class="mb-0 fw-bold" style="color: var(--es-text);">{{ pageTitle() }}</h5>
+          <small class="d-none d-sm-block" style="color: var(--es-muted);">{{ pageSubtitle() }}</small>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 gap-md-3 position-relative">
+        <div class="input-group input-group-sm d-none d-md-flex align-items-center bg-light rounded-pill px-2" style="width: 280px;">
+          <i class="bi bi-search text-muted ps-2"></i>
+          <input #globalSearchInput type="text" class="form-control bg-transparent border-0 shadow-none"
+                 [(ngModel)]="globalSearch" (keyup.enter)="onGlobalSearch()"
+                 placeholder="Search products, orders...">
+          <span class="badge bg-white text-muted border fw-normal">Ctrl K</span>
+        </div>
+
+        <button class="btn btn-light btn-sm rounded-circle position-relative border"
+                (click)="showNotifications.set(!showNotifications())" aria-label="Notifications">
+          <i class="bi bi-bell"></i>
+          @if (lowStockAlerts().length > 0) {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">
+              {{ lowStockAlerts().length }}
+            </span>
+          }
+        </button>
+
+        <div class="d-flex align-items-center gap-2 bg-light border rounded-pill px-2 py-1">
+          <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold"
+               style="width:28px;height:28px;background:var(--es-indigo);">A</div>
+          <span class="small fw-semibold pe-1 d-none d-sm-inline">Admin</span>
+        </div>
+      </div>
     </header>
 
-    <main class="p-4 flex-grow-1">
+    <main class="p-3 p-md-4 flex-grow-1">
       <router-outlet></router-outlet>
     </main>
   </div>
